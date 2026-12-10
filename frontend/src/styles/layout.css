@@ -318,6 +318,11 @@
   height: 100%;
 }
 
+.exoplanet-scene__fallback {
+  margin: 16px;
+  color: var(--text);
+}
+
 /* Detail card floating as a side panel over the 3D scene */
 .detail-card--overlay {
   left: auto;

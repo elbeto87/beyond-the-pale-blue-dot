@@ -1,3 +1,4 @@
+import { SceneErrorBoundary } from '../../shared/ui/SceneErrorBoundary';
 import { ExoplanetDetailCard } from './ExoplanetDetailCard';
 import { ExoplanetScene } from './scene/ExoplanetScene';
 import { useSelectedExoplanet } from './selectedExoplanet.store';
@@ -16,7 +17,9 @@ export function ExoplanetTracker() {
       {exoplanet ? (
         <>
           <div className="exoplanet-scene">
-            <ExoplanetScene exoplanet={exoplanet} />
+            <SceneErrorBoundary fallback={<p className="exoplanet-scene__fallback" role="status">3D view unavailable.</p>}>
+              <ExoplanetScene exoplanet={exoplanet} />
+            </SceneErrorBoundary>
           </div>
           <ExoplanetDetailCard />
         </>
